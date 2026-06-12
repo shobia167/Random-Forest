@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Forest - ML Ensemble Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="hero">
+            <div class="hero-badge">ML Ensemble</div>
+            <h1 class="hero-title">RANDOM FOREST</h1>
+            <p class="hero-subtitle">Ensemble Learning for Classification and Regression</p>
+            <p class="hero-desc">
+                Random Forest combines multiple Decision Trees to improve prediction
+                performance and reduce overfitting.
+            </p>
+        </header>
+
+        <section class="cards-grid" id="modelCards">
+            <div class="model-card" data-model="classifier">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Random Forest Classifier</h2>
+                <p class="card-desc">Loan approval prediction using majority voting ensemble</p>
+                <span class="card-arrow">&rarr;</span>
+            </div>
+
+            <div class="model-card" data-model="regressor">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Random Forest Regressor</h2>
+                <p class="card-desc">Car price prediction using averaging ensemble</p>
+                <span class="card-arrow">&rarr;</span>
+            </div>
+        </section>
+
+        <section class="prediction-section" id="classifierSection" style="display:none;">
+            <div class="section-header">
+                <button class="back-btn" data-section="classifier">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5m7-7l-7 7 7 7"/>
+                    </svg>
+                    Back
+                </button>
+                <div>
+                    <h2>Loan Approval Prediction</h2>
+                    <p class="section-desc">
+                        Random Forest Classifier uses multiple Decision Trees and predicts the
+                        final output using <strong>majority voting</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="accuracy-badge">
+                Model Accuracy: <span id="classifierAccuracy">--</span>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Income (Annual)</label>
+                    <input type="number" id="income_annum" placeholder="e.g. 750000" step="any">
+                </div>
+                <div class="form-group">
+                    <label>Loan Amount</label>
+                    <input type="number" id="loan_amount" placeholder="e.g. 5000000" step="any">
+                </div>
+                <div class="form-group">
+                    <label>CIBIL Score</label>
+                    <input type="number" id="cibil_score" placeholder="e.g. 750" step="any">
+                </div>
+                <div class="form-group">
+                    <label>Loan Term (months)</label>
+                    <input type="number" id="loan_term" placeholder="e.g. 360" step="any">
+                </div>
+                <div class="form-group">
+                    <label>No. of Dependents</label>
+                    <input type="number" id="no_of_dependents" placeholder="e.g. 2" step="any">
+                </div>
+            </div>
+
+            <button class="predict-btn" data-model="classifier">
+                <span class="btn-text">Predict Loan Status</span>
+                <span class="btn-loader" style="display:none;"></span>
+            </button>
+
+            <div class="result-card" id="classifierResult" style="display:none;">
+                <div class="result-label">Prediction Result</div>
+                <div class="result-value" id="classifierResultValue"></div>
+            </div>
+        </section>
+
+        <section class="prediction-section" id="regressorSection" style="display:none;">
+            <div class="section-header">
+                <button class="back-btn" data-section="regressor">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5m7-7l-7 7 7 7"/>
+                    </svg>
+                    Back
+                </button>
+                <div>
+                    <h2>Car Price Prediction</h2>
+                    <p class="section-desc">
+                        Random Forest Regressor uses multiple Decision Trees and predicts the
+                        final output using <strong>averaging</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="accuracy-badge">
+                Model Score (R²): <span id="regressorAccuracy">--</span>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Engine Size</label>
+                    <input type="number" id="enginesize" placeholder="e.g. 130" step="any">
+                </div>
+                <div class="form-group">
+                    <label>Horsepower</label>
+                    <input type="number" id="horsepower" placeholder="e.g. 111" step="any">
+                </div>
+                <div class="form-group">
+                    <label>Curb Weight</label>
+                    <input type="number" id="curbweight" placeholder="e.g. 2548" step="any">
+                </div>
+            </div>
+
+            <button class="predict-btn" data-model="regressor">
+                <span class="btn-text">Predict Car Price</span>
+                <span class="btn-loader" style="display:none;"></span>
+            </button>
+
+            <div class="result-card" id="regressorResult" style="display:none;">
+                <div class="result-label">Predicted Price</div>
+                <div class="result-value" id="regressorResultValue"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Built with Random Forest &middot; scikit-learn &middot; Flask</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
